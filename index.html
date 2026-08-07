@@ -1,0 +1,1311 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>RecruitAI - Atendente Balconista</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+<style>
+body {
+    background:#edf2f7;
+    height:100vh;
+    transition: background .3s, color .3s;
+}
+
+.sidebar, .chat {
+    background:white;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,.08);
+    transition: background .3s, color .3s;
+}
+
+.sidebar {
+    padding:20px;
+}
+
+.chat {
+    display:flex;
+    flex-direction:column;
+    height:85vh;
+}
+
+.chat-header {
+    padding:20px;
+    border-bottom:1px solid #eee;
+    font-weight:bold;
+}
+
+.chat-body {
+    flex:1;
+    overflow:auto;
+    padding:20px;
+    background:#fafafa;
+    transition: background .3s;
+}
+
+.message {
+    margin-bottom:18px;
+}
+
+.bot, .user {
+    display:flex;
+}
+
+.user {
+    justify-content:end;
+}
+
+.bubble {
+    max-width:75%;
+    padding:14px 18px;
+    border-radius:18px;
+    transition: background .3s, color .3s;
+}
+
+.bot .bubble {
+    background:white;
+    border:1px solid #ddd;
+}
+
+.user .bubble {
+    background:#0d6efd;
+    color:white;
+}
+
+.chat-footer {
+    padding:15px;
+    border-top:1px solid #eee;
+}
+
+.upload {
+    border:2px dashed #0d6efd;
+    border-radius:15px;
+    padding:25px;
+    text-align:center;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.upload:hover {
+    background:#f1f7ff;
+}
+
+textarea {
+    resize:none;
+}
+
+.card-title {
+    font-size:15px;
+    font-weight:bold;
+}
+
+/* Dark Mode */
+.dark-mode body {
+    background:#1a202c;
+    color:#f1f1f1;
+}
+
+.dark-mode .sidebar,
+.dark-mode .chat {
+    background:#2d3748;
+    color:#f1f1f1;
+}
+
+.dark-mode .chat-body {
+    background:#1a202c;
+}
+
+.dark-mode .bot .bubble {
+    background:#2d3748;
+    border:1px solid #444;
+    color:#f1f1f1;
+}
+
+.dark-mode .user .bubble {
+    background:#3182ce;
+}
+
+.dark-mode .upload {
+    border-color:#3182ce;
+}
+
+.dark-mode .upload:hover {
+    background:#2a4365;
+    color:#f1f1f1;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container-fluid mt-3">
+
+<div class="d-flex justify-content-between mb-3">
+    <a href="dashboard.html" target="_blank" class="btn btn-outline-primary">
+        <i class="bi bi-speedometer2"></i> Abrir Dashboard
+    </a>
+    <button id="darkModeBtn" class="btn btn-outline-secondary">
+        <i class="bi bi-moon"></i> Dark Mode
+    </button>
+</div>
+
+<div class="row">
+
+<div class="col-lg-4">
+<div class="sidebar">
+
+<h4 class="mb-4">
+<i class="bi bi-person-workspace"></i> RecruitAI - Vaga Atendente Balconista
+</h4>
+
+<div class="mb-3">
+<label class="form-label">Nome do candidato</label>
+<input id="candidateName" type="text" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Email</label>
+<input id="candidateEmail" type="email" class="form-control">
+</div>
+
+<div class="mb-4">
+<label>Telefone</label>
+<input id="candidatePhone" type="tel" class="form-control">
+</div>
+
+<div class="mb-3">
+<label>Escolaridade</label>
+<select id="education" class="form-select">
+  <option>Ensino médio cursando</option>
+  <option>Ensino médio concluído</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label>Disponibilidade de horário</label>
+<select id="availability" class="form-select">
+  <option>Seg-Sex (10h às 19h) + Sáb (9h às 13h)</option>
+  <option>Não disponível</option>
+</select>
+</div>
+
+<div class="mb-3">
+<label>Experiência em atendimento</label>
+<select id="experience" class="form-select">
+  <option>Sim</option>
+  <option>Não</option>
+</select>
+</div>
+
+<div class="card mb-4">
+<div class="card-body">
+<div class="card-title">Requisitos da vaga</div>
+<div class="form-check mt-2">
+  <input class="form-check-input" type="checkbox"> Comunicação clara e respeitosa
+</div>
+<div class="form-check">
+  <input class="form-check-input" type="checkbox"> Organização e atenção
+</div>
+<div class="form-check">
+  <input class="form-check-input" type="checkbox"> Pontualidade e responsabilidade
+</div>
+<div class="form-check">
+  <input class="form-check-input" type="checkbox"> Disposição para aprender
+</div>
+<div class="form-check">
+  <input class="form-check-input" type="checkbox"> Trabalho em equipe
+</div>
+</div>
+</div>
+
+<div class="card mb-4">
+<div class="card-body">
+<div class="card-title">Benefícios</div>
+<ul class="list-group list-group-flush">
+  <li class="list-group-item">Vale-transporte</li>
+  <li class="list-group-item">Vale-refeição</li>
+  <li class="list-group-item">Treinamento para a função</li>
+  <li class="list-group-item">Desconto nos produtos</li>
+</ul>
+</div>
+</div>
+
+<div class="card mb-4">
+<div class="card-body">
+<div class="card-title">Perfil procurado</div>
+<p class="small">
+Pessoa educada, paciente e organizada, que goste de conversar com o público e esteja disposta a aprender. 
+Valorizamos atenção, clareza na comunicação e colaboração com a equipe.
+</p>
+</div>
+</div>
+
+<div class="card mb-4">
+<div class="card-body">
+<div class="card-title">Currículo</div>
+<label class="upload mt-3 w-100">
+<i class="bi bi-cloud-arrow-up display-5 text-primary"></i>
+<p class="mt-3">Clique ou arraste o currículo</p>
+<input id="resumeInput" type="file" hidden accept=".txt,.pdf,.doc,.docx">
+</label>
+</div>
+</div>
+
+<button id="startInterviewBtn" class="btn btn-primary w-100 mb-2" aria-label="Iniciar entrevista" disabled>
+<i class="bi bi-lock"></i> Envie o currículo para iniciar
+</button>
+
+<a id="goToDashboardBtn" href="dashboard.html" target="_blank" class="btn btn-success w-100" style="display:none;">
+<i class="bi bi-speedometer2"></i> Ver Dashboard de Resultados
+</a>
+
+</div>
+</div>
+
+<div class="col-lg-8">
+<div class="chat">
+
+<div class="chat-header d-flex justify-content-between">
+<div>🤖 RecruitAI</div>
+<div><span class="badge bg-success">Online</span></div>
+</div>
+
+<div class="chat-body">
+<div class="message bot">
+<div class="bubble">
+Olá! Sou a assistente virtual responsável pelo processo seletivo.
+
+Antes de iniciar a entrevista, envie o currículo do candidato. Vou fazer uma análise inicial, apresentar um feedback e, depois disso, liberar o início da entrevista.
+</div>
+</div>
+</div>
+
+<div class="px-3 pb-2">
+<div class="card border-0 shadow-sm" id="answerStorageCard" style="display:none;">
+  <div class="card-body py-2">
+    <div class="d-flex justify-content-between align-items-center">
+      <strong><i class="bi bi-journal-text"></i> Respostas registradas</strong>
+      <span id="answerCountBadge" class="badge bg-secondary">0/5</span>
+    </div>
+    <div id="answerStorageList" class="small mt-2"></div>
+  </div>
+</div>
+</div>
+
+<div class="chat-footer">
+<div class="d-flex justify-content-between align-items-center mb-2">
+    <small id="responseCounter" class="text-muted">Mínimo: 50 caracteres • Atual: 0</small>
+    <small id="responseStatus" class="text-muted">Aguardando resposta</small>
+</div>
+<div class="input-group">
+<input id="chatInput" class="form-control" placeholder="Envie o currículo e inicie a entrevista..." autocomplete="off" disabled>
+<button id="sendBtn" class="btn btn-primary" aria-label="Enviar mensagem" disabled>
+<i class="bi bi-send"></i>
+</button>
+</div>
+<div class="progress mt-2" style="height:5px;">
+    <div id="responseProgress" class="progress-bar" role="progressbar" style="width:0%;"></div>
+</div>
+</div>
+
+</div>
+</div>
+
+</div>
+</div>
+
+<script>
+const requisitos = [
+  {
+    nome: "Ensino médio",
+    peso: 15,
+    termos: ["ensino médio", "ensino medio", "2º grau", "2 grau", "colegial"]
+  },
+  {
+    nome: "Atendimento ao cliente",
+    peso: 20,
+    termos: ["atendimento", "atender cliente", "atendimento ao cliente", "atendimento ao público", "atendimento ao publico", "relacionamento com clientes"]
+  },
+  {
+    nome: "Experiência em balcão/comércio",
+    peso: 15,
+    termos: ["balcão", "balcao", "balconista", "loja", "comércio", "comercio", "vendas", "caixa"]
+  },
+  {
+    nome: "Organização",
+    peso: 10,
+    termos: ["organização", "organizacao", "organizado", "organizada", "controle", "estoque"]
+  },
+  {
+    nome: "Comunicação",
+    peso: 10,
+    termos: ["comunicação", "comunicacao", "comunicar", "público", "publico", "clientes"]
+  },
+  {
+    nome: "Responsabilidade e pontualidade",
+    peso: 10,
+    termos: ["responsabilidade", "responsável", "responsavel", "pontualidade", "pontual", "compromisso"]
+  },
+  {
+    nome: "Trabalho em equipe",
+    peso: 10,
+    termos: ["trabalho em equipe", "equipe", "colaboração", "colaboracao", "colegas"]
+  },
+  {
+    nome: "Disposição para aprender",
+    peso: 10,
+    termos: ["aprender", "aprendizado", "aprendizagem", "treinamento", "novos conhecimentos"]
+  }
+];
+
+const perguntas = [
+  {
+    texto: "Conte uma situação em que precisou atender um cliente e como resolveu.",
+    criterios: [
+      { nome: "situação", termos: ["cliente", "atendimento", "atendi", "atender", "loja", "balcão", "balcao", "consumidor"] },
+      { nome: "ação", termos: ["fiz", "fazia", "fui", "expliquei", "orientei", "ajudei", "resolvi", "conversei", "atendi", "organizei"] },
+      { nome: "resultado", termos: ["resolveu", "resolvido", "resultado", "consegui", "melhorou", "satisfeito", "satisfeita", "solução", "solucao"] }
+    ],
+    complemento: "Sua resposta ainda não mostrou claramente a situação, o que você fez e qual foi o resultado. Pode dar um exemplo concreto de atendimento a um cliente e explicar o que você fez e como terminou?"
+  },
+  {
+    texto: "Como você organiza suas tarefas quando o ambiente está movimentado?",
+    criterios: [
+      { nome: "priorização", termos: ["priorizo", "priorizar", "prioridade", "urgente", "primeiro", "ordem"] },
+      { nome: "organização", termos: ["organizo", "organizar", "lista", "anoto", "planejo", "separo", "divido"] },
+      { nome: "ação prática", termos: ["faço", "atendo", "termino", "depois", "enquanto", "confiro", "acompanho"] }
+    ],
+    complemento: "Como você faria na prática? Diga o que priorizaria primeiro, como organizaria as tarefas e o que faria depois."
+  },
+  {
+    texto: "Fale sobre um momento em que precisou se comunicar de forma clara.",
+    criterios: [
+      { nome: "situação", termos: ["situação", "momento", "cliente", "colega", "equipe", "trabalho"] },
+      { nome: "comunicação", termos: ["expliquei", "comuniquei", "falei", "conversei", "expliquei", "informei", "orientei"] },
+      { nome: "resultado", termos: ["entendeu", "entender", "resolveu", "resultado", "consegui", "deu certo", "funcionou"] }
+    ],
+    complemento: "Pode contar um exemplo concreto? Explique com quem você falou, o que precisava comunicar e qual foi o resultado."
+  },
+  {
+    texto: "Você já trabalhou em equipe? Como foi essa experiência?",
+    criterios: [
+      { nome: "experiência", termos: ["equipe", "grupo", "colegas", "trabalho em equipe", "trabalhei"] },
+      { nome: "participação", termos: ["ajudei", "colaborei", "colaborar", "dividimos", "ajudamos", "participei", "apoiei"] },
+      { nome: "resultado", termos: ["resultado", "conseguimos", "terminamos", "deu certo", "funcionou", "objetivo"] }
+    ],
+    complemento: "Pode detalhar uma experiência de trabalho em equipe? Diga qual era sua participação, como colaborou e qual foi o resultado."
+  },
+  {
+    texto: "Por que você gostaria de trabalhar na Ponto & Sabor?",
+    criterios: [
+      { nome: "motivação", termos: ["gostaria", "quero", "interesse", "interessa", "porque", "por que", "oportunidade"] },
+      { nome: "vaga/empresa", termos: ["ponto", "sabor", "empresa", "vaga", "atendente", "balconista", "trabalhar"] },
+      { nome: "objetivo", termos: ["aprender", "crescer", "experiência", "desenvolver", "contribuir", "oportunidade"] }
+    ],
+    complemento: "Quero entender melhor sua motivação. O que chamou sua atenção nessa vaga ou empresa e o que você espera aprender ou conquistar trabalhando aqui?"
+  },
+  {
+    texto: "Como você lida com situações de pressão ou filas grandes?",
+    criterios: [
+      { nome: "comportamento", termos: ["calma", "calmo", "tranquilo", "tranquila", "paciência", "paciencia", "controle"] },
+      { nome: "estratégia", termos: ["priorizo", "priorizar", "organizo", "organizar", "fila", "ordem", "rápido", "rapido"] },
+      { nome: "atendimento", termos: ["cliente", "clientes", "atendo", "atender", "explico", "comunico"] }
+    ],
+    complemento: "Diga o que você faria na prática diante de uma fila grande: como manteria a calma, organizaria o atendimento e trataria os clientes?"
+  },
+  {
+    texto: "Dê um exemplo de quando precisou ser pontual e responsável.",
+    criterios: [
+      { nome: "situação", termos: ["trabalho", "escola", "curso", "compromisso", "horário", "horario", "situação"] },
+      { nome: "responsabilidade", termos: ["responsável", "responsavel", "compromisso", "cumpri", "entreguei", "cheguei", "pontual"] },
+      { nome: "resultado", termos: ["resultado", "consegui", "deu certo", "entreguei", "cumpriu", "cumpri"] }
+    ],
+    complemento: "Pode dar um exemplo específico? Conte qual era o compromisso, o que você fez para cumprir o horário ou a responsabilidade e qual foi o resultado."
+  },
+  {
+    texto: "O que você faz para manter o ambiente organizado?",
+    criterios: [
+      { nome: "ação", termos: ["organizo", "organizar", "limpo", "guardo", "separo", "arrumo", "confiro", "mantenho"] },
+      { nome: "rotina", termos: ["sempre", "diariamente", "durante", "depois", "antes", "rotina"] },
+      { nome: "ambiente", termos: ["ambiente", "balcão", "balcao", "loja", "estoque", "produtos", "materiais"] }
+    ],
+    complemento: "Como você manteria o ambiente organizado na prática? Diga quais tarefas faria e em que momento faria isso."
+  },
+  {
+    texto: "Como você aprende coisas novas rapidamente?",
+    criterios: [
+      { nome: "estratégia", termos: ["pergunto", "perguntar", "anoto", "pratico", "praticar", "estudo", "observo", "treino", "treinamento"] },
+      { nome: "aprendizado", termos: ["aprender", "aprendo", "aprendizado", "entender", "compreender"] },
+      { nome: "exemplo", termos: ["exemplo", "experiência", "curso", "trabalho", "treinamento"] }
+    ],
+    complemento: "Pode explicar como você aprende na prática? Diga o que faz quando não sabe algo e como transforma a orientação em aprendizado."
+  },
+  {
+    texto: "Qual foi um desafio que enfrentou e como superou?",
+    criterios: [
+      { nome: "desafio", termos: ["desafio", "dificuldade", "problema", "situação difícil", "situacao dificil"] },
+      { nome: "ação", termos: ["resolvi", "resolv", "fiz", "procurei", "busquei", "pedi ajuda", "aprendi", "tentei", "mudei"] },
+      { nome: "resultado/aprendizado", termos: ["resultado", "consegui", "superei", "aprendi", "melhorou", "solução", "solucao"] }
+    ],
+    complemento: "Você pode contar um desafio real e explicar o que fez para lidar com ele? Se não conseguiu resolver sozinho, diga o que tentou fazer e o que aprendeu com a situação."
+  }
+];
+
+const chatBody = document.querySelector(".chat-body");
+const inputField = document.querySelector("#chatInput");
+const sendBtn = document.querySelector("#sendBtn");
+const responseCounter = document.querySelector("#responseCounter");
+const responseStatus = document.querySelector("#responseStatus");
+const responseProgress = document.querySelector("#responseProgress");
+const startInterviewBtn = document.querySelector("#startInterviewBtn");
+const goToDashboardBtn = document.querySelector("#goToDashboardBtn");
+const resumeInput = document.querySelector("#resumeInput");
+
+let interviewStarted = false;
+let questionIndex = 0;
+let answers = [];
+let selectedQuestions = [];
+let currentQuestionAnswer = "";
+let currentQuestionScore = 0;
+let awaitingComplement = false;
+let resumeResult = null;
+let resumeAnalyzed = false;
+
+const STORAGE_KEY = "recruitAI_interview_state_v1";
+const DASHBOARD_KEY = "recruitAI_dashboard_data";
+
+function normalizar(texto) {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+function addMessage(text, sender = "bot") {
+  const message = document.createElement("div");
+  message.classList.add("message", sender);
+
+  const bubble = document.createElement("div");
+  bubble.classList.add("bubble");
+  bubble.innerText = text;
+
+  message.appendChild(bubble);
+  chatBody.appendChild(message);
+  chatBody.scrollTop = chatBody.scrollHeight;
+}
+
+function analisarTextoCurriculo(texto) {
+  const textoNormalizado = normalizar(texto);
+  const encontrados = [];
+  const faltantes = [];
+  let pontos = 0;
+
+  requisitos.forEach(req => {
+    const achou = req.termos.some(termo =>
+      textoNormalizado.includes(normalizar(termo))
+    );
+
+    if (achou) {
+      encontrados.push(req.nome);
+      pontos += req.peso;
+    } else {
+      faltantes.push(req.nome);
+    }
+  });
+
+  return {
+    score: pontos,
+    encontrados,
+    faltantes,
+    resumo: `📄 Compatibilidade curricular: ${pontos}/100`
+  };
+}
+
+function mostrarResultadoCurriculo(resultado, nomeArquivo) {
+  resumeResult = resultado;
+  resumeAnalyzed = true;
+
+  const encontrados = resultado.encontrados.length
+    ? resultado.encontrados.map(x => `• ${x}`).join("\n")
+    : "• Nenhum critério identificado";
+
+  const faltantes = resultado.faltantes.length
+    ? resultado.faltantes.map(x => `• ${x}`).join("\n")
+    : "• Nenhum";
+
+  let feedbackInicial = "🟡 Compatibilidade moderada.";
+  if (resultado.score >= 75) {
+    feedbackInicial = "🟢 O currículo apresenta boa compatibilidade inicial com a vaga.";
+  } else if (resultado.score < 50) {
+    feedbackInicial = "🔴 O currículo apresenta baixa compatibilidade inicial e merece atenção durante a entrevista.";
+  }
+
+  addMessage(
+`📄 ANÁLISE INICIAL DO CURRÍCULO
+
+Currículo: ${nomeArquivo}
+
+${resultado.resumo}
+
+${feedbackInicial}
+
+✅ Pontos identificados:
+${encontrados}
+
+⚠️ Pontos não identificados:
+${faltantes}
+
+💬 Feedback inicial:
+O currículo será usado como ponto de partida para a entrevista. As respostas dadas durante a entrevista também serão analisadas e poderão aumentar ou reduzir a pontuação final.
+
+A entrevista está pronta para ser iniciada.`,
+    "bot"
+  );
+
+  startInterviewBtn.disabled = false;
+  startInterviewBtn.innerHTML = '<i class="bi bi-play-circle"></i> Iniciar Entrevista';
+  inputField.disabled = true;
+  sendBtn.disabled = true;
+  inputField.placeholder = "Clique em Iniciar Entrevista para começar";
+  startInterviewBtn.classList.remove("btn-secondary");
+  startInterviewBtn.classList.add("btn-primary");
+
+  saveState();
+}
+
+resumeInput.addEventListener("change", function(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  const extensao = file.name.toLowerCase().split(".").pop();
+
+  if (extensao !== "txt") {
+    resumeAnalyzed = false;
+    resumeResult = null;
+    startInterviewBtn.disabled = true;
+    startInterviewBtn.innerHTML = '<i class="bi bi-lock"></i> Envie um currículo TXT';
+    addMessage(
+      `📎 Arquivo selecionado: ${file.name}\n\nNeste protótipo, a análise automática do conteúdo está habilitada para TXT.\nPDF/DOC/DOCX ainda precisam de uma biblioteca de extração de texto.\n\nA entrevista continuará bloqueada até que um currículo TXT válido seja analisado.`,
+      "bot"
+    );
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = function(ev) {
+    const texto = ev.target.result || "";
+
+    if (!texto.trim()) {
+      addMessage("⚠️ O arquivo TXT está vazio.", "bot");
+      return;
+    }
+
+    const resultado = analisarTextoCurriculo(texto);
+    mostrarResultadoCurriculo(resultado, file.name);
+  };
+
+  reader.onerror = function() {
+    addMessage("❌ Não foi possível ler o arquivo TXT.", "bot");
+  };
+
+  reader.readAsText(file, "UTF-8");
+});
+
+function selecionarPerguntas() {
+  const copia = [...perguntas];
+
+  for (let i = copia.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copia[i], copia[j]] = [copia[j], copia[i]];
+  }
+
+  selectedQuestions = copia.slice(0, 5);
+}
+
+function atualizarArmazenamentoVisual() {
+  const card = document.querySelector("#answerStorageCard");
+  const list = document.querySelector("#answerStorageList");
+  const badge = document.querySelector("#answerCountBadge");
+
+  if (!card || !list || !badge) return;
+
+  card.style.display = interviewStarted || answers.length ? "block" : "none";
+  badge.textContent = `${answers.length}/${selectedQuestions.length || 5}`;
+
+  if (!answers.length) {
+    list.innerHTML = '<span class="text-muted">Nenhuma resposta registrada ainda.</span>';
+    return;
+  }
+
+  let htmlRespostas = answers.map((item, index) => {
+    const texto = item.resposta.length > 120
+      ? item.resposta.substring(0, 120) + "..."
+      : item.resposta;
+
+    return `
+      <div class="border-top pt-2 mt-2">
+        <strong>✅ Pergunta ${index + 1}</strong><br>
+        <span class="text-muted">${escapeHtml(texto)}</span>
+      </div>
+    `;
+  }).join("");
+
+  if (currentQuestionAnswer && interviewStarted) {
+    htmlRespostas += `
+      <div class="border-top pt-2 mt-2">
+        <strong>⏳ Resposta em andamento</strong><br>
+        <span class="text-muted">${escapeHtml(currentQuestionAnswer)}</span>
+      </div>
+    `;
+  }
+
+  list.innerHTML = htmlRespostas;
+}
+
+function escapeHtml(texto) {
+  const div = document.createElement("div");
+  div.textContent = texto;
+  return div.innerHTML;
+}
+
+function saveState() {
+  const state = {
+    interviewStarted,
+    questionIndex,
+    answers,
+    selectedQuestions,
+    currentQuestionAnswer,
+    resumeResult,
+    resumeAnalyzed
+  };
+
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (erro) {
+    console.warn("Não foi possível salvar o estado:", erro);
+  }
+
+  atualizarArmazenamentoVisual();
+}
+
+function clearInterviewState() {
+  answers = [];
+  questionIndex = 0;
+  selectedQuestions = [];
+  currentQuestionAnswer = "";
+  currentQuestionScore = 0;
+  awaitingComplement = false;
+
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+  } catch (erro) {
+    console.warn("Não foi possível limpar o estado:", erro);
+  }
+
+  atualizarArmazenamentoVisual();
+}
+
+function restoreState() {
+  try {
+    const salvo = localStorage.getItem(STORAGE_KEY);
+    if (!salvo) return;
+
+    const state = JSON.parse(salvo);
+
+    if (state.resumeResult && state.resumeAnalyzed) {
+      resumeResult = state.resumeResult;
+      resumeAnalyzed = true;
+      startInterviewBtn.disabled = false;
+      startInterviewBtn.innerHTML = '<i class="bi bi-play-circle"></i> Iniciar Entrevista';
+    }
+
+    if (Array.isArray(state.answers)) answers = state.answers;
+    if (Array.isArray(state.selectedQuestions)) selectedQuestions = state.selectedQuestions;
+    if (typeof state.questionIndex === "number") questionIndex = state.questionIndex;
+    if (typeof state.currentQuestionAnswer === "string") currentQuestionAnswer = state.currentQuestionAnswer;
+
+    atualizarArmazenamentoVisual();
+  } catch (erro) {
+    console.warn("Não foi possível restaurar o estado:", erro);
+  }
+}
+
+function iniciarEntrevista() {
+  if (!resumeAnalyzed || !resumeResult) {
+    addMessage(
+      "⚠️ Primeiro envie e analise o currículo. Depois do feedback inicial, a entrevista será liberada.",
+      "bot"
+    );
+    return;
+  }
+
+  interviewStarted = true;
+  clearInterviewState();
+  selecionarPerguntas();
+
+  inputField.disabled = false;
+  sendBtn.disabled = false;
+  inputField.placeholder = "Digite sua resposta...";
+  inputField.value = "";
+  goToDashboardBtn.style.display = "none";
+  atualizarMostradorResposta();
+  saveState();
+
+  const nome = document.querySelector("#candidateName").value.trim();
+
+  addMessage(
+    nome
+      ? `Olá, ${nome}! Analisei seu currículo e agora vamos iniciar a entrevista. Vou fazer uma pergunta por vez. Cada resposta precisa ter pelo menos 50 caracteres para avançar. As palavras e características encontradas nas respostas serão usadas na pontuação final.`
+      : "Olá! Analisei o currículo e agora vamos iniciar a entrevista. Vou fazer uma pergunta por vez. Cada resposta precisa ter pelo menos 50 caracteres para avançar. As palavras e características encontradas nas respostas serão usadas na pontuação final.",
+    "bot"
+  );
+
+  fazerPergunta();
+}
+
+function fazerPergunta() {
+  if (questionIndex >= selectedQuestions.length) {
+    gerarRelatorio();
+    return;
+  }
+
+  currentQuestionAnswer = "";
+  currentQuestionScore = 0;
+  awaitingComplement = false;
+
+  setTimeout(() => {
+    addMessage(
+      `Pergunta ${questionIndex + 1} de ${selectedQuestions.length}:\n${selectedQuestions[questionIndex].texto}`,
+      "bot"
+    );
+  }, 400);
+}
+
+function avaliarResposta(resposta, pergunta) {
+  const texto = normalizar(resposta).trim();
+  const minimoCaracteres = 50;
+  const caracteres = texto.length;
+
+  const criteriosAtendidos = [];
+
+  pergunta.criterios.forEach(criterio => {
+    const encontrou = criterio.termos.some(termo =>
+      texto.includes(normalizar(termo))
+    );
+
+    if (encontrou) {
+      criteriosAtendidos.push(criterio.nome);
+    }
+  });
+
+  const tamanhoSuficiente = caracteres >= minimoCaracteres;
+
+  return {
+    completa: tamanhoSuficiente,
+    caracteres,
+    minimoCaracteres,
+    tamanhoSuficiente,
+    criteriosAtendidos,
+    quantidade: criteriosAtendidos.length
+  };
+}
+
+function atualizarMostradorResposta() {
+  if (!inputField || !responseCounter || !responseStatus || !responseProgress) return;
+
+  const quantidade = inputField.value.length;
+  const minimo = 50;
+  const percentual = Math.min(100, Math.round((quantidade / minimo) * 100));
+
+  responseCounter.textContent =
+    `Mínimo: ${minimo} caracteres • Atual: ${quantidade}`;
+
+  responseProgress.style.width = `${percentual}%`;
+
+  if (!interviewStarted) {
+    responseStatus.textContent = "Aguardando entrevista";
+    responseStatus.className = "text-muted";
+  } else if (quantidade < minimo) {
+    responseStatus.textContent = `Faltam ${minimo - quantidade} caracteres`;
+    responseStatus.className = "text-warning";
+  } else {
+    responseStatus.textContent = "Mínimo atingido — pode enviar";
+    responseStatus.className = "text-success";
+  }
+}
+
+function enviarResposta() {
+  if (!interviewStarted) {
+    addMessage('⚠️ A entrevista ainda não foi iniciada. Analise o currículo e clique em "Iniciar Entrevista".', 'bot');
+    return;
+  }
+
+  const texto = inputField.value.trim();
+  if (!texto) {
+    responseStatus.textContent = "Digite uma resposta antes de enviar";
+    responseStatus.className = "text-danger";
+    inputField.focus();
+    return;
+  }
+
+  addMessage(texto, "user");
+  inputField.value = "";
+  atualizarMostradorResposta();
+  processarResposta(texto);
+}
+
+function processarResposta(texto) {
+  const perguntaAtual = selectedQuestions[questionIndex];
+
+  currentQuestionAnswer = currentQuestionAnswer
+    ? `${currentQuestionAnswer} ${texto}`.trim()
+    : texto;
+
+  const avaliacao = avaliarResposta(currentQuestionAnswer, perguntaAtual);
+
+  if (!avaliacao.completa) {
+    awaitingComplement = true;
+    const faltam = avaliacao.minimoCaracteres - avaliacao.caracteres;
+
+    addMessage(
+`⚠️ Preciso de um pouco mais de informação antes de seguir.
+
+Sua resposta acumulada tem ${avaliacao.caracteres} caracteres.
+Faltam ${faltam} caracteres para atingir o mínimo de 50.
+
+Pode complementar sua resposta na caixa abaixo. O complemento será somado à resposta anterior.`,
+      "bot"
+    );
+
+    saveState();
+    atualizarArmazenamentoVisual();
+    inputField.focus();
+    return;
+  }
+
+  const respostaFinal = currentQuestionAnswer;
+
+  answers.push({
+    pergunta: perguntaAtual.texto,
+    resposta: respostaFinal,
+    criterios: avaliacao.criteriosAtendidos,
+    data: new Date().toISOString()
+  });
+
+  saveState();
+
+  addMessage(`✅ Resposta registrada (${respostaFinal.length} caracteres).`, "bot");
+
+  currentQuestionAnswer = "";
+  currentQuestionScore = 0;
+  awaitingComplement = false;
+  questionIndex++;
+
+  saveState();
+  atualizarArmazenamentoVisual();
+  atualizarMostradorResposta();
+
+  setTimeout(() => fazerPergunta(), 500);
+}
+
+function calcularNotaResposta(item) {
+  const resposta = normalizar(item.resposta || "");
+  const caracteres = resposta.length;
+
+  const base = caracteres >= 50 ? 20 : 0;
+
+  const elaboracao = Math.min(
+    20,
+    Math.max(0, Math.round(((caracteres - 50) / 50) * 20))
+  );
+
+  const criteriosEncontrados = item.criterios ? item.criterios.length : 0;
+  const criterios = Math.min(3, criteriosEncontrados) * 20;
+
+  return Math.min(100, base + elaboracao + criterios);
+}
+
+function obterAvaliacoesRespostas() {
+  return answers.map((item, index) => ({
+    numero: index + 1,
+    pergunta: item.pergunta,
+    resposta: item.resposta,
+    criterios: item.criterios || [],
+    nota: calcularNotaResposta(item)
+  }));
+}
+
+function calcularEntrevista() {
+  const avaliacoes = obterAvaliacoesRespostas();
+  if (!avaliacoes.length) return 0;
+
+  const soma = avaliacoes.reduce((total, item) => total + item.nota, 0);
+  return Math.round(soma / avaliacoes.length);
+}
+
+function calcularNotaFinal() {
+  const notaCurriculo = resumeResult ? Number(resumeResult.score) : 0;
+  const notaEntrevista = calcularEntrevista();
+
+  return Math.round((notaCurriculo * 0.40) + (notaEntrevista * 0.60));
+}
+
+function classificacaoNota(nota) {
+  if (nota >= 85) return "Excelente compatibilidade";
+  if (nota >= 70) return "Boa compatibilidade";
+  if (nota >= 55) return "Compatibilidade moderada";
+  if (nota >= 40) return "Baixa compatibilidade";
+  return "Muito baixa compatibilidade";
+}
+
+function salvarDadosDashboard(dados) {
+  try {
+    localStorage.setItem(DASHBOARD_KEY, JSON.stringify(dados));
+  } catch (e) {
+    console.error("Erro ao salvar dados no Dashboard:", e);
+  }
+}
+
+function gerarRelatorio() {
+  const nome = document.querySelector("#candidateName").value.trim() || "Não informado";
+  const email = document.querySelector("#candidateEmail").value.trim() || "Não informado";
+  const telefone = document.querySelector("#candidatePhone").value.trim() || "Não informado";
+  const escolaridade = document.querySelector("#education").value || "Não informado";
+  const disponibilidade = document.querySelector("#availability").value || "Não informado";
+  const experiencia = document.querySelector("#experience").value || "Não informado";
+
+  const notaCurriculo = resumeResult ? Number(resumeResult.score) : 0;
+  const notaEntrevista = calcularEntrevista();
+  const notaFinal = calcularNotaFinal();
+  const classificacao = classificacaoNota(notaFinal);
+  const avaliacoes = obterAvaliacoesRespostas();
+
+  const recomendacao =
+    notaFinal >= 70
+      ? "Candidato com perfil favorável para continuidade no processo seletivo."
+      : notaFinal >= 55
+        ? "Candidato que merece avaliação complementar pelo responsável pelo processo seletivo."
+        : "Candidato que apresenta baixa compatibilidade inicial com os critérios avaliados.";
+
+  const dadosDashboard = {
+    nome, email, telefone, escolaridade, disponibilidade, experiencia,
+    notaCurriculo, notaEntrevista, notaFinal, classificacao, recomendacao,
+    avaliacoes,
+    encontradosCurriculo: resumeResult ? resumeResult.encontrados : [],
+    faltantesCurriculo: resumeResult ? resumeResult.faltantes : []
+  };
+
+  // Salvar no LocalStorage para o dashboard acessar
+  salvarDadosDashboard(dadosDashboard);
+
+  addMessage(
+`📋 RELATÓRIO FINAL — RECRUITAI
+
+Candidato: ${nome}
+E-mail: ${email}
+Telefone: ${telefone}
+
+📄 Nota do currículo: ${notaCurriculo}/100
+💬 Nota da entrevista: ${notaEntrevista}/100
+🏆 Nota final: ${notaFinal}/100
+🎯 Classificação: ${classificacao}
+
+Cálculo da nota final:
+40% currículo + 60% entrevista.
+
+Perguntas avaliadas: ${avaliacoes.length}/${selectedQuestions.length}
+
+${avaliacoes.map(a => `Pergunta ${a.numero}: ${a.nota}/100`).join("\n")}
+
+💡 Recomendação:
+${recomendacao}
+
+📄 O relatório detalhado em PDF será gerado automaticamente.
+📊 Você também pode acessar o Dashboard completo pelo botão na lateral.`,
+    "bot"
+  );
+
+  interviewStarted = false;
+  inputField.disabled = true;
+  sendBtn.disabled = true;
+  inputField.placeholder = "Entrevista finalizada";
+  saveState();
+  atualizarMostradorResposta();
+  
+  startInterviewBtn.innerHTML = '<i class="bi bi-file-earmark-pdf"></i> Gerar PDF novamente';
+  goToDashboardBtn.style.display = "block";
+
+  setTimeout(() => {
+    gerarPDFRelatorio(dadosDashboard);
+  }, 300);
+}
+
+function textoPDF(doc, texto, x, y, largura, alturaLinha = 5) {
+  const linhas = doc.splitTextToSize(String(texto), largura);
+  doc.text(linhas, x, y);
+  return y + linhas.length * alturaLinha;
+}
+
+function garantirPagina(doc, y, margem = 18) {
+  if (y > 275) {
+    doc.addPage();
+    return margem;
+  }
+  return y;
+}
+
+function gerarPDFRelatorio(dados) {
+  if (!window.jspdf || !window.jspdf.jsPDF) {
+    addMessage(
+      "⚠️ Não foi possível carregar o gerador de PDF. Verifique a conexão com a internet e tente novamente.",
+      "bot"
+    );
+    return;
+  }
+
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
+  const margem = 15;
+  const largura = 180;
+  let y = 18;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(18);
+  doc.text("RecruitAI", margem, y);
+  y += 8;
+
+  doc.setFontSize(15);
+  doc.text("ANÁLISE DO CANDIDATO", margem, y);
+  y += 8;
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(9);
+  doc.text(`Data: ${new Date().toLocaleString("pt-BR")}`, margem, y);
+  y += 9;
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.text("1. Dados do candidato", margem, y);
+  y += 7;
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+
+  [
+    `Nome: ${dados.nome}`,
+    `E-mail: ${dados.email}`,
+    `Telefone: ${dados.telefone}`,
+    `Escolaridade: ${dados.escolaridade}`,
+    `Disponibilidade: ${dados.disponibilidade}`,
+    `Experiência em atendimento: ${dados.experiencia}`
+  ].forEach(linha => {
+    y = textoPDF(doc, linha, margem, y, largura);
+    y += 1;
+  });
+
+  y += 4;
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.text("2. Resultado geral", margem, y);
+  y += 7;
+
+  doc.setFontSize(11);
+  doc.text(`Nota do currículo: ${dados.notaCurriculo}/100`, margem, y); y += 6;
+  doc.text(`Nota da entrevista: ${dados.notaEntrevista}/100`, margem, y); y += 6;
+  doc.text(`NOTA FINAL: ${dados.notaFinal}/100`, margem, y); y += 6;
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  y = textoPDF(doc, `Classificação: ${dados.classificacao}`, margem, y, largura);
+  y += 2;
+  y = textoPDF(doc, "Composição: 40% análise curricular + 60% entrevista.", margem, y, largura);
+  y += 7;
+
+  y = garantirPagina(doc, y);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.text("3. Análise do currículo", margem, y);
+  y += 7;
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  y = textoPDF(doc, `Compatibilidade curricular: ${dados.notaCurriculo}/100`, margem, y, largura);
+  y += 4;
+
+  y = textoPDF(doc, "Critérios identificados:", margem, y, largura);
+  y += 4;
+  if (dados.encontradosCurriculo.length) {
+    dados.encontradosCurriculo.forEach(item => {
+      y = garantirPagina(doc, y);
+      y = textoPDF(doc, `• ${item}`, margem + 3, y, largura - 3);
+      y += 1;
+    });
+  } else {
+    y = textoPDF(doc, "• Nenhum critério identificado.", margem + 3, y, largura - 3);
+  }
+
+  y += 3;
+  y = textoPDF(doc, "Critérios não identificados:", margem, y, largura);
+  y += 4;
+  if (dados.faltantesCurriculo.length) {
+    dados.faltantesCurriculo.forEach(item => {
+      y = garantirPagina(doc, y);
+      y = textoPDF(doc, `• ${item}`, margem + 3, y, largura - 3);
+      y += 1;
+    });
+  } else {
+    y = textoPDF(doc, "• Nenhum.", margem + 3, y, largura - 3);
+  }
+
+  y += 6;
+  y = garantirPagina(doc, y);
+
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.text("4. Avaliação individual das respostas", margem, y);
+  y += 8;
+
+  dados.avaliacoes.forEach(item => {
+    y = garantirPagina(doc, y, 18);
+
+    doc.setFont("helvetica", "bold");
+    doc.setFontSize(11);
+    y = textoPDF(doc, `Pergunta ${item.numero} — NOTA ${item.nota}/100`, margem, y, largura);
+    y += 2;
+
+    doc.setFontSize(9.5);
+    doc.text("Pergunta:", margem, y);
+    y += 4;
+
+    doc.setFont("helvetica", "normal");
+    y = textoPDF(doc, item.pergunta, margem + 3, y, largura - 3);
+    y += 3;
+
+    doc.setFont("helvetica", "bold");
+    doc.text("Resposta:", margem, y);
+    y += 4;
+
+    doc.setFont("helvetica", "normal");
+    y = textoPDF(doc, item.resposta, margem + 3, y, largura - 3);
+    y += 3;
+
+    doc.setFont("helvetica", "bold");
+    doc.text("Características identificadas:", margem, y);
+    y += 4;
+
+    doc.setFont("helvetica", "normal");
+    y = textoPDF(
+      doc,
+      item.criterios.length
+        ? item.criterios.join(", ")
+        : "Nenhuma característica específica identificada.",
+      margem + 3, y, largura - 3
+    );
+    y += 6;
+  });
+
+  y = garantirPagina(doc, y, 18);
+  doc.setFont("helvetica", "bold");
+  doc.setFontSize(12);
+  doc.text("5. Parecer preliminar", margem, y);
+  y += 7;
+
+  doc.setFont("helvetica", "normal");
+  doc.setFontSize(10);
+  y = textoPDF(doc, dados.recomendacao, margem, y, largura);
+  y += 6;
+
+  doc.setFontSize(8);
+  doc.setFont("helvetica", "italic");
+  textoPDF(
+    doc,
+    "Este documento é uma análise automatizada de triagem. A decisão final sobre contratação deve ser realizada pelo responsável pelo processo seletivo.",
+    margem, y, largura
+  );
+
+  const nomeArquivo = dados.nome
+    .replace(/[^a-zA-Z0-9À-ÿ ]/g, "")
+    .trim()
+    .replace(/\s+/g, "_") || "candidato";
+
+  doc.save(`Analise_Candidato_${nomeArquivo}.pdf`);
+
+  addMessage(
+    "📄 PDF gerado com sucesso. Ele contém os dados do candidato, nota do currículo, nota da entrevista, nota individual de cada resposta, características encontradas e nota final.",
+    "bot"
+  );
+}
+
+startInterviewBtn.addEventListener("click", function() {
+  if (!interviewStarted && answers.length === selectedQuestions.length && answers.length > 0) {
+    const nome = document.querySelector("#candidateName").value.trim() || "Não informado";
+    const email = document.querySelector("#candidateEmail").value.trim() || "Não informado";
+    const telefone = document.querySelector("#candidatePhone").value.trim() || "Não informado";
+    const escolaridade = document.querySelector("#education").value || "Não informado";
+    const disponibilidade = document.querySelector("#availability").value || "Não informado";
+    const experiencia = document.querySelector("#experience").value || "Não informado";
+    const notaCurriculo = resumeResult ? Number(resumeResult.score) : 0;
+    const notaEntrevista = calcularEntrevista();
+    const notaFinal = calcularNotaFinal();
+
+    const dados = {
+      nome, email, telefone, escolaridade, disponibilidade, experiencia,
+      notaCurriculo,
+      notaEntrevista,
+      notaFinal,
+      classificacao: classificacaoNota(notaFinal),
+      recomendacao:
+        notaFinal >= 70
+          ? "Candidato com perfil favorável para continuidade no processo seletivo."
+          : notaFinal >= 55
+            ? "Candidato que merece avaliação complementar pelo responsável pelo processo seletivo."
+            : "Candidato que apresenta baixa compatibilidade inicial com os critérios avaliados.",
+      avaliacoes: obterAvaliacoesRespostas(),
+      encontradosCurriculo: resumeResult ? resumeResult.encontrados : [],
+      faltantesCurriculo: resumeResult ? resumeResult.faltantes : []
+    };
+
+    salvarDadosDashboard(dados);
+    gerarPDFRelatorio(dados);
+    return;
+  }
+
+  iniciarEntrevista();
+});
+
+sendBtn.addEventListener("click", enviarResposta);
+inputField.addEventListener("input", atualizarMostradorResposta);
+
+inputField.addEventListener("keydown", function(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    enviarResposta();
+  }
+});
+
+restoreState();
+atualizarArmazenamentoVisual();
+atualizarMostradorResposta();
+</script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+document.getElementById("darkModeBtn").addEventListener("click", function(){
+    document.documentElement.classList.toggle("dark-mode");
+    this.innerHTML = document.documentElement.classList.contains("dark-mode") 
+        ? '<i class="bi bi-sun"></i> Light Mode' 
+        : '<i class="bi bi-moon"></i> Dark Mode';
+});
+</script>
+
+</body>
+</html>
+
+```
